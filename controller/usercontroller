@@ -1,0 +1,15 @@
+
+const usermodel=require('../model/usermodel')
+const finduser=(req,res)=>{
+    
+    usermodel.getdata((err,results)=>{
+        if(err){
+           res.json({message:"Error in fetching data"})
+        }
+        else{
+        res.json(results);
+        }
+    });
+}
+
+module.exports={finduser}   
